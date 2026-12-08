@@ -35,16 +35,20 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
   ) => {
     const t = useTranslations('common');
     const dialogRef = useRef<HTMLDivElement | null>(null);
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
+
     useEffect(() => {
+      if (!open) return;
+
       let raf = 0;
       const previouslyFocused = document.activeElement as HTMLElement | null;
       const focusableSelector =
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
       const handleKeydown = (e: KeyboardEvent) => {
-        if (!open) return;
         if (e.key === 'Escape') {
-          onClose();
+          onCloseRef.current();
           return;
         }
         if (e.key !== 'Tab' || !dialogRef.current) return;
@@ -64,26 +68,23 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
         }
       };
 
-      if (open) {
-        // Mueve el foco dentro del diálogo al abrir
-        raf = requestAnimationFrame(() => {
-          const el = dialogRef.current;
-          if (el && !el.contains(document.activeElement)) {
-            (el.querySelector<HTMLElement>(focusableSelector) ?? el).focus();
-          }
-        });
-        document.addEventListener('keydown', handleKeydown);
-        // Prevenir scroll del body cuando el modal está abierto
-        document.body.style.overflow = 'hidden';
-      }
+      // Solo al abrir: si el foco ya está dentro, no lo muevas.
+      raf = requestAnimationFrame(() => {
+        const el = dialogRef.current;
+        if (el && !el.contains(document.activeElement)) {
+          (el.querySelector<HTMLElement>(focusableSelector) ?? el).focus();
+        }
+      });
+      document.addEventListener('keydown', handleKeydown);
+      document.body.style.overflow = 'hidden';
 
       return () => {
         cancelAnimationFrame(raf);
         document.removeEventListener('keydown', handleKeydown);
         document.body.style.overflow = 'unset';
-        if (open) previouslyFocused?.focus?.();
+        previouslyFocused?.focus?.();
       };
-    }, [open, onClose]);
+    }, [open]);
 
     const sizeClasses = {
       sm: 'max-w-md',
