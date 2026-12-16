@@ -72,11 +72,11 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       normal:
         'glass-card',
       first:
-        'border-hub-caution border-2 shadow-sm ring-2 ring-hub-caution/30 bg-hub-caution-soft',
+        'border-hub-caution border-2 bg-hub-caution-soft',
       second:
-        'border-hub-muted border-2 shadow-sm ring-2 ring-hub-line/40 bg-hub-paper',
+        'border-hub-muted/60 border-2 bg-hub-paper',
       third:
-        'border-hub-warn border-2 shadow-sm ring-2 ring-hub-warn/30 bg-hub-warn-soft',
+        'border-hub-warn border-2 bg-hub-warn-soft',
     };
 
     const t = useTranslations('common');
@@ -103,7 +103,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
         {...props}
       >
         {floatingBadge && (
-          <div className="absolute -top-4 -right-4 z-10">
+          <div className="absolute right-4 top-4 z-10">
             {floatingBadge}
           </div>
         )}

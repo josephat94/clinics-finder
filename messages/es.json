@@ -301,6 +301,10 @@
     "fieldBilingual": "Bilingüe"
   },
   "pdfEditor": {
+    "duplicate": "Duplicar",
+    "alignLeft": "Alinear a la izquierda",
+    "alignCenter": "Centrar",
+    "alignRight": "Alinear a la derecha",
     "title": "Editor PDF",
     "subtitle": "Carga un PDF y anótalo en el navegador. El archivo no sale de tu equipo.",
     "loadingViewer": "Cargando visor…",

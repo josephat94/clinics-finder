@@ -301,6 +301,10 @@
     "fieldBilingual": "Bilingual"
   },
   "pdfEditor": {
+    "duplicate": "Duplicate",
+    "alignLeft": "Align left",
+    "alignCenter": "Center",
+    "alignRight": "Align right",
     "title": "PDF editor",
     "subtitle": "Upload a PDF and annotate it in the browser. The file never leaves your device.",
     "loadingViewer": "Loading viewer…",

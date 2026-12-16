@@ -126,9 +126,9 @@ export function ImageEditor({ annotation, onChange, onClone, onDelete }: Props) 
                   onClone();
                 }}
                 className="whitespace-nowrap"
-                title="Clonar esta firma"
+                title={t("duplicate")}
               >
-                <Copy size={18} aria-hidden="true" /> Duplicar
+                <Copy size={18} aria-hidden="true" /> {t("duplicate")}
               </Button>
             )}
             {onDelete && (

@@ -95,9 +95,9 @@ export function ShapeEditor({ annotation, onChange, onClone, onDelete }: Props) 
                   onClone();
                 }}
                 className="whitespace-nowrap"
-                title="Duplicar este recuadro"
+                title={t("duplicate")}
               >
-                Duplicar
+                {t("duplicate")}
               </Button>
             )}
             {onDelete && (

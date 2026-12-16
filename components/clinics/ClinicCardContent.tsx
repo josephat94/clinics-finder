@@ -53,14 +53,14 @@ export function ClinicCardContent({ clinic }: ClinicCardContentProps) {
 
   const strike = clinic.banned ? 'line-through text-hub-muted' : '';
   const distance = clinic.travelTime
-    ? t('distance', { value: clinic.travelTime.distance.value })
+    ? t('distance', { value: (clinic.travelTime.distance.value / 1609.344).toFixed(1) })
     : clinic.distanceMi
       ? t('distance', { value: clinic.distanceMi.toFixed(2) })
       : null;
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap gap-1.5 pr-10">
+      <div className="mb-4 flex flex-wrap gap-1.5 pr-24">
         {stickers.map((s) => (
           <Badge key={s.key} variant={s.variant} size="sm" className="gap-1.5">
             {s.key === 'updated' && (

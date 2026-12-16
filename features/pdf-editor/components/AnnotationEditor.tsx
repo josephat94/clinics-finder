@@ -50,7 +50,7 @@ export function AnnotationEditor({ annotation, onChange, onClone, onDelete }: Pr
               onChange({ textAlign: "left" });
             }}
             className="flex-1"
-            title="Alinear a la izquierda"
+            title={t("alignLeft")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +75,7 @@ export function AnnotationEditor({ annotation, onChange, onClone, onDelete }: Pr
               onChange({ textAlign: "center" });
             }}
             className="flex-1"
-            title="Centrar"
+            title={t("alignCenter")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ export function AnnotationEditor({ annotation, onChange, onClone, onDelete }: Pr
               onChange({ textAlign: "right" });
             }}
             className="flex-1"
-            title="Alinear a la derecha"
+            title={t("alignRight")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -187,9 +187,9 @@ export function AnnotationEditor({ annotation, onChange, onClone, onDelete }: Pr
                   onClone();
                 }}
                 className="whitespace-nowrap"
-                title="Clonar este texto"
+                title={t("duplicate")}
               >
-                <Copy size={18} aria-hidden="true" /> Duplicar
+                <Copy size={18} aria-hidden="true" /> {t("duplicate")}
               </Button>
             )}
             {onDelete && (
